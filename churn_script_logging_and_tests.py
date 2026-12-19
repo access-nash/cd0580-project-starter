@@ -1,9 +1,12 @@
+'''
+Each test checks one function of the library with assertions, logs an INFO
+message on success and an ERROR message on failure. Log output is written to
+ ./logs/churn_library.log.
 
-# - Each test checks one function of the library with assertions, logs an INFO
-# message on success and an ERROR message on failure. Log output is written to
-# ./logs/churn_library.log.
-# - access-nash
-# - 19/12/2026
+Author - access-nash
+Date created - 19/12/2026
+
+'''
 
 import logging
 import os
