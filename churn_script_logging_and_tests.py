@@ -42,13 +42,27 @@ def remove_old_files(folder, file_names):
             os.remove(path)
 
 def load_data_with_churn():
-    """Import the data and add the binary Churn response column"""
+    """
+    Import the data and add the binary Churn response column
+    input:
+            None
+    output:
+            df: dataframe with the Churn column
+
+    """
     df = cls.import_data(DATA_PATH)
     df["Churn"] = df["Attrition_Flag"].apply(lambda val: 0 if val == "Existing Customer" else 1)
     return df
 
 def test_import(import_data):
-    """Test data import."""
+    """
+    Test import_data: the dataframe must have rows and columns.
+
+    input:
+            import_data: the import_data function to test
+    output:
+            None
+    """
     try:
         df = import_data(DATA_PATH)
         logging.info("Testing import_data: SUCCESS - file read")
@@ -69,7 +83,14 @@ def test_import(import_data):
 
 
 def test_eda(perform_eda):
-    """Test EDA."""
+    """
+    Test perform_eda: the Churn column and all EDA images must be created.
+
+    input:
+            perform_eda: the perform_eda function to test
+    output:
+            None
+    """
     remove_old_files(cls.EDA_DIR, eda_files)
     try:
         df = cls.import_data(DATA_PATH)
@@ -88,7 +109,14 @@ def test_eda(perform_eda):
 
 
 def test_encoder_helper(encoder_helper):
-    """Test encoding."""
+    """
+    Test encoder_helper: one new filled column per categorical column.
+
+    input:
+            encoder_helper: the encoder_helper function to test
+    output:
+            None
+    """
     try:
         df = load_data_with_churn()
         df = encoder_helper(df, cat_columns, "Churn")
@@ -107,7 +135,15 @@ def test_encoder_helper(encoder_helper):
 
 
 def test_perform_feature_engineering(perform_feature_engineering):
-    """Test feature engineering."""
+    """
+    Test perform_feature_engineering: train/test sets must be non-empty
+    and consistent with each other.
+
+    input:
+            perform_feature_engineering: the function to test
+    output:
+            None
+    """
     try:
         df = load_data_with_churn()
         df = cls.encoder_helper(df, cat_columns, "Churn")
@@ -129,7 +165,14 @@ def test_perform_feature_engineering(perform_feature_engineering):
 
 
 def test_train_models(train_models):
-    """Test model training."""
+    """
+    Test train_models: model files and result images must be created.
+
+    input:
+            train_models: the train_models function to test
+    output:
+            None
+    """
     remove_old_files(cls.RESULTS_DIR, result_files)
     remove_old_files(cls.MODELS_DIR, model_files)
     try:
