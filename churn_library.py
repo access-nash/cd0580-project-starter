@@ -1,11 +1,14 @@
 
-# Library of functions to identify credit card customers who are likely to churn.
-# - It introduces a common data-science problem: how can a company identify—and later intervene
-#  with—customers who are likely to churn? The module covers the full data-science process: data import, EDA,
-#  feature engineering, model training, prediction and model evaluation.
-#  Images are saved under ./images and models under ./models.
-# - Author : access-nash
-# - 18/12/2026
+'''
+Library of functions to identify credit card customers who are likely to churn.
+It introduces a common data-science problem: how can a company identify—and later intervene
+with—customers who are likely to churn? The module covers the full data-science process: data import, EDA,
+feature engineering, model training, prediction and model evaluation.
+Images are saved under ./images and models under ./models.
+
+Author : access-nash
+Date created: 18/12/2026
+'''
 
 import shap
 import joblib
@@ -205,7 +208,10 @@ def train_models(x_train, x_test, y_train, y_test):
     Train models and save outputs.
 
     input:
-            train/test data
+            x_train: X training data
+            x_test: X testing data
+            y_train: y training data
+            y_test: y testing data
     output:
             None
     """
