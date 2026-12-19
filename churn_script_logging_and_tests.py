@@ -78,7 +78,8 @@ def test_eda(perform_eda):
         for name in eda_files:
             path = os.path.join(cls.EDA_DIR, name)
             assert os.path.isfile(path)
-        logging.info("Testing perform_eda: SUCCESS - function ran, Churn column and %d images created", len(eda_files))
+        logging.info("Testing perform_eda: SUCCESS - function ran, Churn column and %d images created",
+                     len(eda_files))
 
     except Exception as err:
         logging.error("Testing perform_eda: a needed column is missing: %s",err)
@@ -96,7 +97,8 @@ def test_encoder_helper(encoder_helper):
             new_column = f"{column}_Churn"
             assert new_column in df.columns
             assert df[new_column].notnull().all()
-        logging.info("Testing encoder_helper: SUCCESS - %d encoded columns with no missing values", len(cat_columns))
+        logging.info("Testing encoder_helper: SUCCESS - %d encoded columns with no missing values",
+                     len(cat_columns))
 
     except Exception as err:
         logging.error("Testing encoder_helper: FAILED - %r", err)
